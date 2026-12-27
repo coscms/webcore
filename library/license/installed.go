@@ -4,6 +4,7 @@ import (
 	"github.com/admpub/log"
 	"github.com/coscms/webcore/library/restclient"
 	"github.com/webx-top/echo"
+	"github.com/webx-top/echo/code"
 )
 
 func ReportInstalled() {
@@ -44,7 +45,9 @@ func ReportInstalled() {
 		return
 	}
 	if result.Code.Fail() {
-		log.Warnf(`failed to report installed: %s, %s`, result.String(), surl)
+		if !result.Code.Is(code.DataAlreadyExists) {
+			log.Warnf(`failed to report installed: %s, %s`, result.String(), surl)
+		}
 		return
 	}
 	// println(`reported installed successfully:`, response.String())
