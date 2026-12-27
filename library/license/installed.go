@@ -7,6 +7,11 @@ import (
 )
 
 func ReportInstalled() {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Warn(`failed to report installed: `, r)
+		}
+	}()
 	surl := TrackerURL()
 	if len(surl) == 0 {
 		return
