@@ -10,7 +10,7 @@ import (
 func ReportInstalled() {
 	defer func() {
 		if r := recover(); r != nil {
-			log.Warn(`failed to report installed: `, r)
+			log.Warn(`failed to report installation: `, r)
 		}
 	}()
 	surl := TrackerURL()
@@ -33,23 +33,23 @@ func ReportInstalled() {
 	client.SetResult(result)
 	response, err := client.Post(surl)
 	if err != nil {
-		log.Warn(`failed to report installed: `, err)
+		log.Warn(`failed to report installation: `, err)
 		return
 	}
 	if response == nil {
-		log.Warn(`failed to report installed: connection failed`)
+		log.Warn(`failed to report installation: connection failed`)
 		return
 	}
 	if response.IsError() {
-		log.Warn(`failed to report installed: `, response.Status())
+		log.Warn(`failed to report installation: `, response.Status())
 		return
 	}
 	if result.Code.Fail() {
 		if !result.Code.Is(code.DataAlreadyExists) {
-			log.Warnf(`failed to report installed: %s, %s`, result.String(), surl)
+			log.Warnf(`failed to report installation: %s, %s`, result.String(), surl)
 		}
 		return
 	}
-	// println(`reported installed successfully:`, response.String())
-	log.Debug(`reported installed successfully`)
+	// println(`installation reported successfully:`, response.String())
+	log.Debug(`installation reported successfully`)
 }
