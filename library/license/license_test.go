@@ -22,11 +22,13 @@ func init() {
 	config.Version.Package = `free`
 	config.Version.Number = `5.0.0`
 	/*/
+	host := `http://nging.coscms.com`
+	host = `http://127.0.0.1:8181`
 	(&ServerURL{
-		Tracker: `http://nging.coscms.com/product/script/nging/tracker.js`,
-		Product: `http://nging.coscms.com/product/detail/nging`,
-		License: `http://nging.coscms.com/product/license/nging`,
-		Version: `http://nging.coscms.com/product/version/nging`,
+		Tracker: host + `/product/script/nging/tracker.js`,
+		Product: host + `/product/detail/nging`,
+		License: host + `/product/license/nging`,
+		Version: host + `/product/version/nging`,
 	}).Apply()
 	//*/
 }
